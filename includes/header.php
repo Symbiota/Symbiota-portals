@@ -89,6 +89,28 @@ $collectionSearchPage = $SHOULD_USE_HARVESTPARAMS ? '/collections/index.php' : '
 					<li>
 						<a href="<?= $CLIENT_ROOT ?>/projects/index.php">Flora Projects</a>
 						<ul>
+							<li><a href="#">Agency Floras</a>
+								<ul>
+									<li>
+										<a href="<?= $CLIENT_ROOT ?>/projects/index.php?pid=5">NPS - Intermountain</a>
+									</li>
+									<li>
+										<a href="<?= $CLIENT_ROOT ?>/projects/index.php?pid=24">USFWS - Region 2</a>
+									</li>
+									<li>
+										<a href="<?= $CLIENT_ROOT ?>/projects/index.php?pid=148">USFS - Southwestern Region</a>
+									</li>
+									<li>
+										<a href="<?= $CLIENT_ROOT ?>/projects/index.php?pid=82">BLM Flora</a>
+									</li>
+									<li>
+										<a href="<?= $CLIENT_ROOT ?>/projects/index.php?pid=83">Coronado NF</a>
+									</li>
+									<li>
+										<a href="<?= $CLIENT_ROOT ?>/projects/index.php?pid=144">Tonto NF</a>
+									</li>
+								</ul>
+							</li>
 							<li>
 								<a href="<?= $CLIENT_ROOT ?>/projects/index.php?pid=1">Arizona</a>
 							</li>
@@ -109,29 +131,7 @@ $collectionSearchPage = $SHOULD_USE_HARVESTPARAMS ? '/collections/index.php' : '
 							</li>
 						</ul>
 					</li>
-					<li>
-						<a href="#">Agency Floras</a>
-						<ul>
-							<li>
-								<a href="<?= $CLIENT_ROOT ?>/projects/index.php?pid=5">NPS - Intermountain</a>
-							</li>
-							<li>
-								<a href="<?= $CLIENT_ROOT ?>/projects/index.php?pid=24">USFWS - Region 2</a>
-							</li>
-							<li>
-								<a href="<?= $CLIENT_ROOT ?>/projects/index.php?pid=148">USFS - Southwestern Region</a>
-							</li>
-							<li>
-								<a href="<?= $CLIENT_ROOT ?>/projects/index.php?pid=82">BLM Flora</a>
-							</li>
-							<li>
-								<a href="<?= $CLIENT_ROOT ?>/projects/index.php?pid=83">Coronado NF</a>
-							</li>
-							<li>
-								<a href="<?= $CLIENT_ROOT ?>/projects/index.php?pid=144">Tonto NF</a>
-							</li>
-						</ul>
-					</li>
+
 					<li>
 						<a href="#">Dynamic Floras</a>
 						<ul>
@@ -207,6 +207,11 @@ $collectionSearchPage = $SHOULD_USE_HARVESTPARAMS ? '/collections/index.php' : '
 					<li>
 						<a href="<?= $CLIENT_ROOT ?>/includes/usagepolicy.php">
 							<?= $LANG['H_DATA_USAGE'] ?>
+						</a>
+					</li>
+					<li>
+						<a href="<?= $CLIENT_ROOT ?>/misc/supporters.php">
+							Supporters
 						</a>
 					</li>
 					<li>
