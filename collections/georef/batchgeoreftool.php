@@ -1,5 +1,5 @@
 <?php
-include_once('../../config/symbini.php');
+include_once(__DIR__ . '/../../config/symbini.php');
 include_once($SERVER_ROOT.'/classes/OccurrenceGeorefTools.php');
 include_once($SERVER_ROOT . '/classes/utilities/Language.php');
 
@@ -142,7 +142,7 @@ if($isEditor && $submitAction){
 					}
 					?>
 					<div class='navpath' style="margin:10px;clear:both;">
-						<a href='../../index.php'><?php echo htmlspecialchars($LANG['HOME'], ENT_COMPAT | ENT_HTML401 | ENT_SUBSTITUTE); ?></a> &gt;&gt;
+						<a href='../../index.php'><?php echo $LANG['HOME']; ?></a> &gt;&gt;
 						<?php
 						if(is_numeric($collid)){
 							?>

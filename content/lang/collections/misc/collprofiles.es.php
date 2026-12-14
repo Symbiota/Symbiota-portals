@@ -14,6 +14,7 @@ $LANG['HOMEPAGE'] = 'Sitio Web';
 $LANG['MORE_INFO'] = 'Más Información';
 $LANG['COLLECTION_SEARCH'] = 'Página de Búsqueda de Colección';
 $LANG['UPDATE_STATISTICS'] = 'Actualizando las estadísticas relacionadas con esta colección...';
+$LANG['BATCH_UPDATE_STATS'] = 'Actualizar estadísticas de colección a nivel de portal';
 $LANG['DEACTIVATED'] = 'Desactivado';
 $LANG['DEACTIVATED_MESSAGE'] = 'Ciertas opciones de administración solo están disponibles para conjuntos de datos administrados en vivo. Comuníquese con el administrador del portal si es necesario reclasificar la colección.';
 $LANG['TOGGLE_MAN'] = 'Desplegar Panel de Control';
@@ -118,4 +119,7 @@ $LANG['TAXON'] = 'Taxón';
 $LANG['OCCURRENCE_EDITOR'] = 'Editar';
 $LANG['INFO_ALT'] = "Icono de información que indica un enlace a información sobre importación/actualización";
 $LANG['LAST_MODIFIED'] = 'Última Modificación';
+$LANG['OPENS_NEW_TAB'] = ' (se abre en una nueva pestaña)';
+$LANG['SHOW_OPTIONS'] = 'Ver más opciones';
+$LANG['HIDE_OPTIONS'] = 'Ocultar opciones';
 ?>

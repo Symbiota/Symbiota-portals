@@ -1,6 +1,6 @@
 <?php
-include_once('../../config/symbini.php');
-include_once($SERVER_ROOT . '/classes/TaxonomyCleaner.php');
+include_once(__DIR__ . '/../../config/symbini.php');
+include_once($SERVER_ROOT.'/classes/TaxonomyCleaner.php');
 include_once($SERVER_ROOT . '/classes/utilities/Language.php');
 include_once($SERVER_ROOT . '/classes/utilities/Sanitize.php');
 
@@ -36,15 +36,16 @@ $isEditor = false;
 if($IS_ADMIN || $activeCollArr) $isEditor = true;
 ?>
 <!DOCTYPE html>
-<html lang="<?php echo $LANG_TAG ?>">
+<html lang="<?= $LANG_TAG ?>">
 	<head>
-		<title><?php echo $DEFAULT_TITLE.' '.$LANG['OCC_TAX_CLEAN']; ?></title>
+		<title><?= $DEFAULT_TITLE.' '.$LANG['OCC_TAX_CLEAN'] ?></title>
 		<?php
 		include_once($SERVER_ROOT.'/includes/head.php');
 		?>
-		<link href="<?php echo $CSS_BASE_PATH; ?>/jquery-ui.css" type="text/css" rel="stylesheet">
-		<script src="<?php echo $CLIENT_ROOT; ?>/js/jquery-3.7.1.min.js" type="text/javascript"></script>
-		<script src="<?php echo $CLIENT_ROOT; ?>/js/jquery-ui.min.js" type="text/javascript"></script>
+		<link href="<?= $CSS_BASE_PATH ?>/jquery-ui.css" type="text/css" rel="stylesheet">
+		<script src="<?= $CLIENT_ROOT ?>/js/jquery-3.7.1.min.js" type="text/javascript"></script>
+		<script src="<?= $CLIENT_ROOT ?>/js/jquery-ui.min.js" type="text/javascript"></script>
+		<script src="<?= $CLIENT_ROOT ?>/js/symb/taxa.suggest.js?v=1" type="text/javascript"></script>
 		<script>
 
 			var cache = {};
@@ -52,36 +53,26 @@ if($IS_ADMIN || $activeCollArr) $isEditor = true;
 				$(".displayOnLoad").show();
 				$(".hideOnLoad").hide();
 
-				$(".taxon").each(function(){
-					$( this ).autocomplete({
-						minLength: 2,
-						autoFocus: true,
-						source: function( request, response ) {
-							var term = request.term;
-							if ( term in cache ) {
-								response( cache[ term ] );
-								return;
+				$(".taxon").one("focus", function() {
+					 const input = this;
+
+					taxaSuggest.config.clientRoot = "<?= $CLIENT_ROOT ?>";
+					taxaSuggest.config.minLength = 2;
+					taxaSuggest.config.includeAuthor = <?= (empty($TAXON_AUTOCOMPLETE_INCLUDE_AUTHOR) ? 'false' : 'true') ?>;
+					taxaSuggest.config.includeKingdom = <?= (empty($TAXON_AUTOCOMPLETE_INCLUDE_KINGDOM) ? 'false' : 'true') ?>;
+					taxaSuggest.initiate($(input), function(result) {
+						if (result.valid) {
+							input.form.tid.value = result.item.id;
+						}
+						else {
+							input.form.tid.value = "";
+							if (input.value != "") {
+								alert("<?= $LANG['SCINAME_NOT_FOUND'] ?>");
 							}
-							$.getJSON( "rpc/taxasuggest.php", request, function( data, status, xhr ) {
-								cache[ term ] = data;
-								response( data );
-							});
-						},
-						change: function(event,ui) {
-							if(ui.item == null && this.value.trim() != ""){
-								alert("<?php echo $LANG['SCINAME_NOT_FOUND']; ?>");
-								this.focus();
-								this.form.tid.value = "";
-							}
-						},
-						focus: function( event, ui ) {
-							this.form.tid.value = ui.item.id;
-						},
-						select: function( event, ui ) {
-							this.form.tid.value = ui.item.id;
 						}
 					});
 				});
+
 			});
 
 			function remappTaxon(oldName,targetTid,idQualifier,msgCode){
@@ -89,14 +80,14 @@ if($IS_ADMIN || $activeCollArr) $isEditor = true;
 					type: "POST",
 					url: "rpc/remaptaxon.php",
 					dataType: "json",
-					data: { collid: "<?php echo $collid; ?>", oldsciname: oldName, tid: targetTid, idq: idQualifier }
+					data: { collid: "<?= $collid ?>", oldsciname: oldName, tid: targetTid, idq: idQualifier }
 				}).done(function( res ) {
 					if(res == "1"){
-						$("#remapSpan-"+msgCode).text("<?php echo ' >>> '.$LANG['REMAP_SUCCESS']; ?>");
+						$("#remapSpan-"+msgCode).text("<?= ' >>> '.$LANG['REMAP_SUCCESS'] ?>");
 						$("#remapSpan-"+msgCode).css('color', 'green');
 					}
 					else{
-						$("#remapSpan-"+msgCode).text("<?php echo ' >>> '.$LANG['REMAP_FAIL']; ?>");
+						$("#remapSpan-"+msgCode).text("<?= ' >>> '.$LANG['REMAP_FAIL'] ?>");
 						$("#remapSpan-"+msgCode).css('color', 'orange');
 					}
 				});
@@ -105,7 +96,7 @@ if($IS_ADMIN || $activeCollArr) $isEditor = true;
 
 			function batchUpdate(f, oldName, itemCnt){
 				if(f.tid.value == ""){
-					alert("<?php echo $LANG['TAXON_NOT_FOUND']; ?>");
+					alert("<?= $LANG['TAXON_NOT_FOUND'] ?>");
 					return false;
 				}
 				else{
@@ -122,7 +113,7 @@ if($IS_ADMIN || $activeCollArr) $isEditor = true;
 					}
 				}
 				if(!formVerified){
-					alert("<?php echo $LANG['CHOOSE_ONE']; ?>");
+					alert("<?= $LANG['CHOOSE_ONE'] ?>");
 					return false;
 				}
 				return true;
@@ -138,7 +129,7 @@ if($IS_ADMIN || $activeCollArr) $isEditor = true;
 
 			function verifyCleanerForm(f){
 				if(f.targetkingdom.value == ""){
-					alert("<?php echo $LANG['SELECT_KINGDOM']; ?>");
+					alert("<?= $LANG['SELECT_KINGDOM'] ?>");
 					return false;
 				}
 				return true;
@@ -146,12 +137,9 @@ if($IS_ADMIN || $activeCollArr) $isEditor = true;
 		</script>
 		<script src="../../js/symb/shared.js?ver=1" type="text/javascript"></script>
 		<style>
-			.top-breathing-room-rel-sm {
-				margin-top: 3rem;
-			}
-			.underlined-text {
-				text-decoration: underline;
-			}
+			.taxon { width: 350px }
+			.top-breathing-room-rel-sm { margin-top: 3rem; }
+			.underlined-text { text-decoration: underline; }
 		</style>
 	</head>
 	<body>
@@ -176,7 +164,7 @@ if($IS_ADMIN || $activeCollArr) $isEditor = true;
 				<?php
 			}
 			?>
-			<b><?php echo $LANG['TAX_NAME_CLEAN']; ?></b>
+			<b><?= $LANG['TAX_NAME_CLEAN'] ?></b>
 		</div>
 		<div role="main" id="innertext">
 			<h1 class="page-heading screen-reader-only"><?= $LANG['TAX_CLEANING_TOOL'] ?></h1>
@@ -235,7 +223,7 @@ if($IS_ADMIN || $activeCollArr) $isEditor = true;
 							elseif($action == 'AnalyzingNames'){
 								echo '<ul>';
 								$cleanManager->setAutoClean($autoClean);
-								$kArr = explode(':',$targetKingdom);
+								$kArr = explode(':', $targetKingdom);
 								$cleanManager->setTargetKingdomTid($kArr[0]);
 								$cleanManager->setTargetKingdomName($kArr[1]);
 								$startIndex = $cleanManager->analyzeTaxa($taxResource, $startIndex, $limit);
@@ -248,24 +236,24 @@ if($IS_ADMIN || $activeCollArr) $isEditor = true;
 					</div>
 					<div class="top-breathing-room-rel-sm">
 						<section class="fieldset-like">
-							<h2> <span> <?php echo (isset($LANG['ACTION_MENU']) ? $LANG['ACTION_MENU'] : 'Action Menu'); ?> </span> </h2>
+							<h2> <span> <?= (isset($LANG['ACTION_MENU']) ? $LANG['ACTION_MENU'] : 'Action Menu') ?> </span> </h2>
 							<form name="maincleanform" action="taxonomycleaner.php" method="post" onsubmit="return verifyCleanerForm(this)">
 								<div style="margin-bottom:15px;">
-									<b><?php echo $LANG['SPECS_NOT_INDEXED']; ?></b>
+									<b><?= $LANG['SPECS_NOT_INDEXED'] ?></b>
 									<div style="margin-left:10px;">
-										<?php echo '<span class="underlined-text">'.$LANG['SPECS'].'</span>: '.$badSpecimenCount.'<br/>'; ?>
-										<?php echo '<span class="underlined-text">'.$LANG['SCINAMES'].'</span>: '.$badTaxaCount.'<br/>'; ?>
+										<?= '<span class="underlined-text">'.$LANG['SPECS'].'</span>: '.$badSpecimenCount.'<br/>' ?>
+										<?= '<span class="underlined-text">'.$LANG['SCINAMES'].'</span>: '.$badTaxaCount.'<br/>' ?>
 									</div>
 								</div>
 								<hr/>
 								<div style="margin:20px 10px">
 									<div style="margin:10px 0px">
-										<?php echo $LANG['WILL_RESOLVE_UNINDEXED']; ?>
+										<?= $LANG['WILL_RESOLVE_UNINDEXED'] ?>
 									</div>
 									<div style="margin:10px;">
 										<div style="margin-bottom:5px;">
 											<fieldset style="padding:15px;margin:10px 0px">
-												<legend> <b> <?php echo $LANG['TAX_RESOURCE']; ?> </b> </legend>
+												<legend> <b> <?= $LANG['TAX_RESOURCE'] ?> </b> </legend>
 												<?php
 												$taxResourceList = $cleanManager->getTaxonomicResourceList();
 												foreach($taxResourceList as $taKey => $taValue){
@@ -276,36 +264,36 @@ if($IS_ADMIN || $activeCollArr) $isEditor = true;
 											</fieldset>
 										</div>
 										<div style="margin-bottom:5px;">
-											<label for="targetkingdom"> <?php echo $LANG['TARGET_KINGDOM']; ?>: </label>
+											<label for="targetkingdom"> <?= $LANG['TARGET_KINGDOM'] ?>: </label>
 											<select id="targetkingdom" name="targetkingdom">
-												<option value=""><?php echo $LANG['SELECT_TARGET_KING']; ?></option>
+												<option value=""><?= $LANG['SELECT_TARGET_KING'] ?></option>
 												<option value="">--------------------------</option>
 												<?php
 												$kingdomArr = $cleanManager->getKingdomArr();
 												foreach($kingdomArr as $kTid => $kSciname){
-													$kingdomValue = $kTid.':'.$kSciname;
-													echo '<option value="'.$kingdomValue.'" '.($targetKingdom==$kingdomValue?'selected':'').'>'.$kSciname.'</option>';
+													$kingdomValue = $kTid . ':' . $kSciname;
+													echo '<option value="' . $kingdomValue . '" ' . ($targetKingdom == $kingdomValue ? 'selected' : '') . '>' . $kSciname . '</option>';
 												}
 												?>
 											</select>
 										</div>
 										<div style="margin-bottom:5px;">
-											<label for="limit"> <?php echo $LANG['PROC_PER_RUN']; ?>: </label>
-											<input name="limit" id="limit" type="text" value="<?php echo $limit; ?>" style="width:40px" />
+											<label for="limit"> <?= $LANG['PROC_PER_RUN'] ?>: </label>
+											<input name="limit" id="limit" type="text" value="<?= $limit ?>" style="width:40px" />
 										</div>
 										<div style="margin-bottom:5px;">
 											<label for="startindex"> <?php echo $LANG['START_INDEX']; ?>: </label>
 											<input id="startindex" name="startindex" type="text" value="<?= Sanitize::outString($startIndex) ?>" title="Enter a taxon name or letter of the alphabet to indicate where the processing should start" />
 										</div>
 										<fieldset class="bottom-breathing-room">
-											<legend><?php echo $LANG['CLEAN_MAP_FUNCTION']; ?></legend>
-											<div style="float:left;margin-left:15px;"><input name="autoclean" id="semi" type="radio" value="0" <?php echo (!$autoClean?'checked':''); ?> /> <label for="semi"> <?php echo $LANG['SEMI_MANUAL']; ?> </label> </div>
-											<div style="float:left;margin-left:10px;"><input name="autoclean" id="fully" type="radio" value="1" <?php echo ($autoClean==1?'checked':''); ?> /> <label for="fully"> <?php echo $LANG['FULLY_AUTO']; ?> </label> </div>
+											<legend><?= $LANG['CLEAN_MAP_FUNCTION'] ?></legend>
+											<div style="float:left;margin-left:15px;"><input name="autoclean" id="semi" type="radio" value="0" <?= (!$autoClean?'checked':'') ?> /> <label for="semi"> <?= $LANG['SEMI_MANUAL'] ?> </label> </div>
+											<div style="float:left;margin-left:10px;"><input name="autoclean" id="fully" type="radio" value="1" <?= ($autoClean==1?'checked':'') ?> /> <label for="fully"> <?= $LANG['FULLY_AUTO'] ?> </label> </div>
 										</fieldset>
 										<div class="bottom-breathing-room">
 											<input name="batchmode" value="<?= $batchMode ?>" type="hidden">
-											<input name="collid" type="hidden" value="<?php echo $collid; ?>" />
-											<button name="submitaction" type="submit" value="AnalyzingNames" ><?php echo ($startIndex?$LANG['CONTINUE_ANALYZING']:$LANG['ANALYZE_NAMES']); ?></button>
+											<input name="collid" type="hidden" value="<?= $collid ?>" />
+											<button name="submitaction" type="submit" value="AnalyzingNames" ><?= ($startIndex?$LANG['CONTINUE_ANALYZING']:$LANG['ANALYZE_NAMES']) ?></button>
 										</div>
 									</div>
 								</div>
@@ -315,12 +303,12 @@ if($IS_ADMIN || $activeCollArr) $isEditor = true;
 							<form name="deepindexform" action="taxonomycleaner.php" method="post">
 								<div style="margin:20px 10px">
 									<div style="margin:10px 0px">
-										<?php echo $LANG['WILL_IMPROVE_LINKAGES']; ?>
+										<?= $LANG['WILL_IMPROVE_LINKAGES'] ?>
 									</div>
 									<div style="margin:10px">
 										<input name="batchmode" value="<?= $batchMode ?>" type="hidden">
-										<input name="collid" type="hidden" value="<?php echo $collid; ?>" />
-										<button name="submitaction" type="submit" value="deepindex"><?php echo $LANG['DEEP_INDEX']; ?></button>
+										<input name="collid" type="hidden" value="<?= $collid ?>" />
+										<button name="submitaction" type="submit" value="deepindex"><?= $LANG['DEEP_INDEX'] ?></button>
 									</div>
 								</div>
 							</form>

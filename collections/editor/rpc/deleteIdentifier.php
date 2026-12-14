@@ -1,7 +1,6 @@
 <?php
-include_once('../../../config/symbini.php');
-include_once($SERVER_ROOT . '/classes/RpcOccurrenceEditor.php');
-include_once($SERVER_ROOT . '/classes/utilities/Sanitize.php');
+include_once(__DIR__ . '/../../../config/symbini.php');
+include_once($SERVER_ROOT.'/classes/RpcOccurrenceEditor.php');
 
 header('Content-Type: json/application');
 
